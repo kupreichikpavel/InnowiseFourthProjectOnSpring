@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="https://www.thymeleaf.org/extras/spring-security">
+<head>
+    <meta charset="UTF-8">
+    <title>Товары</title>
+</head>
+<body>
+
+<h1>Список товаров</h1>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Выйти</button>
+</form>
+
+<br>
+
+<a href="/orders">Мои заказы</a>
+<br>
+
+<a sec:authorize="hasRole('ADMIN')" href="/admin/orders">Все заказы</a>
+<br sec:authorize="hasRole('ADMIN')">
+
+<a sec:authorize="hasRole('ADMIN')" href="/items/new">Добавить товар</a>
+
+<br><br>
+
+<table border="1">
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Название</th>
+        <th>Описание</th>
+        <th>Цена</th>
+        <th>Действия</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr th:each="item : ${items}">
+        <td th:text="${item.id}"></td>
+        <td th:text="${item.name}"></td>
+        <td th:text="${item.description}"></td>
+        <td th:text="${item.price}"></td>
+
+        <td>
+            <form th:action="@{/orders/create}" method="post" style="display:inline;">
+                <input type="hidden" name="itemId" th:value="${item.id}">
+                <button type="submit">Заказать</button>
+            </form>
+
+            <span sec:authorize="hasRole('ADMIN')">
+                <a th:href="@{/items/{id}/edit(id=${item.id})}">Редактировать</a>
+
+                <form th:action="@{/items/{id}/delete(id=${item.id})}" method="post" style="display:inline;">
+                    <button type="submit">Удалить</button>
+                </form>
+            </span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: InnowiseFourthProjectOnSpring
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/postgres
+    username: postgres
+    password: qwerty
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  thymeleaf:
+    cache: false
+
+server:
+  port: 8989
+
+  logging:
+    level:
+      root: INFO
+      com.example.innowisefourthprojectonspring: DEBUG
+    file:
+      name: logs/application.log
